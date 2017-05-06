@@ -6,15 +6,16 @@
 
 2. Aggiungere il riferimento al file _System.Data.SQLite.dll_ dalla finestra "Esplora soluzioni"
 
-[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/AddReference.png]]
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/csharp/sqlite/AddReference.png]]
 
-[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/AddReference_SQLite.png]]
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/csharp/sqlite/AddReference_SQLite.png]]
 
 3. Aggiungere il riferimento a _System.Configuration_:
 
-[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/AddReference_SystemConfiguration.png]]
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/csharp/sqlite/AddReference_SystemConfiguration.png]]
 
 4. Aggiungere tra le direttive iniziali:
+
 
     using System.Data.SQLite;
     using System.Configuration;
