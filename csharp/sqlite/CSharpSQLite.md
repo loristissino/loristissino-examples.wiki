@@ -16,9 +16,10 @@
 
 4. Aggiungere tra le direttive iniziali:
 
-
-    using System.Data.SQLite;
-    using System.Configuration;
+```c#
+using System.Data.SQLite;
+using System.Configuration;
+```
 
 ## Uso di un database
 
