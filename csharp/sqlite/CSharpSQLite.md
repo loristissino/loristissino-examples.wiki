@@ -1,5 +1,3 @@
-http://blog.tigrangasparian.com/2012/02/09/getting-started-with-sqlite-in-c-part-one/
-
 # Uso di un database SQLite in un progetto C\#
 
 ## Configurazione progetto
@@ -8,15 +6,15 @@ http://blog.tigrangasparian.com/2012/02/09/getting-started-with-sqlite-in-c-part
 
 2. Aggiungere il riferimento al file _System.Data.SQLite.dll_ dalla finestra "Esplora soluzioni"
 
-![Aggiunta Riferimento](AddReference.png)
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/AddReference.png]]
 
-![Riferimento a SQLite](AddReference_SQLite.png)
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/AddReference_SQLite.png]]
 
-3. Aggiungere il riferimento a _System.Configuration:
+3. Aggiungere il riferimento a _System.Configuration_:
 
-![Riferimento a SystemConfiguration](AddReference_SystemConfiguration.png)
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/AddReference_SystemConfiguration.png]]
 
-4. Aggiungere tra le direttive iniziali
+4. Aggiungere tra le direttive iniziali:
 
     using System.Data.SQLite;
     using System.Configuration;
