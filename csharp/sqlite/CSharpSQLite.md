@@ -50,7 +50,7 @@ Si dovrà aggiungere la parte relativa alle impostazioni che ci servono:
 </configuration>
 ```
 
-Notare che il nome (con eventualmente il percorso per arrivarci) del file è compreso nella stringa di connessione. Adattarlo alle proprie esigenze. In assenza di percorso viene assunto che il file si trovi nella stessa cartella del programma eseguibile.
+Notare che il nome del file (con eventualmente il percorso per arrivarci) è compreso nella stringa di connessione. Adattarlo alle proprie esigenze. In assenza di percorso viene assunto che il file si trovi nella stessa cartella del programma eseguibile.
 
 La creazione e l'uso dell'istanza avvengono in questo modo:
 
@@ -79,7 +79,7 @@ while (reader.Read())
     Console.WriteLine("Name: {0}, City: {1}", reader["name"], reader["city"]);
 ```
 
-Nel caso vi siano dei parametri, è importante non concatenarli direttamente nella string di query, ma utilizzare invece dei segnaposto:
+Nel caso vi siano dei parametri, è importante non concatenarli direttamente nella string di query, ma utilizzare invece dei segnaposto (_prepared statements_):
 
 ```c#
 sql = "SELECT * FROM friends where city=@city order by name asc";
@@ -91,7 +91,9 @@ while (reader.Read())
     Console.WriteLine("Name: {0}, City: {1}", reader["name"], reader["city"]);
 ```
 
-Altri tipi di query (ad esempio per l'inserimento di dati nel database) possono essere eseguite con il metodo _ExecuteNonQuery()_:
+## Altri tipi di query
+
+Altri tipi di query (ad esempio per l'inserimento di dati nel database) possono essere eseguite con il metodo `ExecuteNonQuery()`:
 
 ```c#
 string name = "Michele";
