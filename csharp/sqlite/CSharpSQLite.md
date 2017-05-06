@@ -27,75 +27,84 @@ Per usare un database è necessario creare un'istanza di `SQLiteConnection`, il 
 
 Il file si presenta così:
 
-    <?xml version="1.0" encoding="utf-8" ?>
-    <configuration>
-        <startup> 
-            <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5" />
-        </startup>
-    </configuration>
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <startup> 
+        <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5" />
+    </startup>
+</configuration>
+```
 
 Si dovrà aggiungere la parte relativa alle impostazioni che ci servono:
 
-    <?xml version="1.0" encoding="utf-8" ?>
-    <configuration>
-        <startup> 
-            <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5" />
-        </startup>
-        <appSettings>
-            <add key="dbConnectionString" value="Data Source=people.sqlite;Version=3;"/>
-        </appSettings>    
-    </configuration>
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <startup> 
+        <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5" />
+    </startup>
+    <appSettings>
+        <add key="dbConnectionString" value="Data Source=people.sqlite;Version=3;"/>
+    </appSettings>    
+</configuration>
+```
 
 Notare che il nome (con eventualmente il percorso per arrivarci) del file è compreso nella stringa di connessione. Adattarlo alle proprie esigenze. In assenza di percorso viene assunto che il file si trovi nella stessa cartella del programma eseguibile.
 
 La creazione e l'uso dell'istanza avvengono in questo modo:
 
-    SQLiteConnection dbC;
-    dbC = new SQLiteConnection(ConfigurationManager.AppSettings.Get("dbConnectionString"));
-    dbC.Open();
+```c#
+SQLiteConnection dbC;
+dbC = new SQLiteConnection(ConfigurationManager.AppSettings.Get("dbConnectionString"));
+dbC.Open();
 
-    // istruzioni per l'accesso ai dati
+// istruzioni per l'accesso ai dati
 
-    dbC.Close();
+dbC.Close();
+```
 
 ## Query di selezione
 
 Le query di selezione possono essere implementate in questo modo:
 
-    string sql;
-    SQLiteCommand command;
+```c#
+string sql;
+SQLiteCommand command;
 
-    sql = "SELECT * FROM friends order by name asc";
-    command = new SQLiteCommand(sql, dbC);
-    SQLiteDataReader reader = command.ExecuteReader();
-    while (reader.Read())
-        Console.WriteLine("Name: {0}, City: {1}", reader["name"], reader["city"]);
-
+sql = "SELECT * FROM friends order by name asc";
+command = new SQLiteCommand(sql, dbC);
+SQLiteDataReader reader = command.ExecuteReader();
+while (reader.Read())
+    Console.WriteLine("Name: {0}, City: {1}", reader["name"], reader["city"]);
+```
 
 Nel caso vi siano dei parametri, è importante non concatenarli direttamente nella string di query, ma utilizzare invece dei segnaposto:
 
-    sql = "SELECT * FROM friends where city=@city order by name asc";
-    command = new SQLiteCommand(sql, dbC);
-    command.Parameters.AddWithValue("@city", "Pordenone");
+```c#
+sql = "SELECT * FROM friends where city=@city order by name asc";
+command = new SQLiteCommand(sql, dbC);
+command.Parameters.AddWithValue("@city", "Pordenone");
 
-    SQLiteDataReader reader = command.ExecuteReader();
-    while (reader.Read())
-        Console.WriteLine("Name: {0}, City: {1}", reader["name"], reader["city"]);
-
+SQLiteDataReader reader = command.ExecuteReader();
+while (reader.Read())
+    Console.WriteLine("Name: {0}, City: {1}", reader["name"], reader["city"]);
+```
 
 Altri tipi di query (ad esempio per l'inserimento di dati nel database) possono essere eseguite con il metodo _ExecuteNonQuery()_:
 
-    string name = "Michele";
-    string city = "Treviso";
+```c#
+string name = "Michele";
+string city = "Treviso";
 
-    command = new SQLiteCommand("INSERT INTO friends (name, city) VALUES (@name,@city)", dbC);
-    command.Parameters.AddWithValue("@name", name);
-    command.Parameters.AddWithValue("@city", city);
-    try {
-        command.ExecuteNonQuery();
-        Console.WriteLine("Inserimento riuscito");
-    }
-    catch (Exception ex) {
-        Console.WriteLine("Inserimento non riuscito");
-    }    
-
+command = new SQLiteCommand("INSERT INTO friends (name, city) VALUES (@name,@city)", dbC);
+command.Parameters.AddWithValue("@name", name);
+command.Parameters.AddWithValue("@city", city);
+try {
+    command.ExecuteNonQuery();
+    Console.WriteLine("Inserimento riuscito");
+}
+catch (Exception ex) {
+    Console.WriteLine("Inserimento non riuscito");
+}    
+```
