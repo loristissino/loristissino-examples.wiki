@@ -1,8 +1,12 @@
 # Uso di un database SQLite in un progetto C\#
 
+## File necessari
+
+Nel sito [sqlite.org](http://system.data.sqlite.org/index.html/doc/trunk/www/downloads.wiki) si possono recuperare i due file necessari per un progetto C# che si basa su file SQLite, _System.Data.SQLite.dll_ e _System.Data.SQLite.xml_. I due file sono compresi nei file zip indicati nelle sezioni **Precompiled Statically-Linked Binaries for 64-bit Windows** o **Precompiled Statically-Linked Binaries for 32-bit Windows**. Scegliere la versione desiderata, facendo attenzione anche alla versione del framework .NET, scompattare i file zip ed estrarre i due file indicati.
+
 ## Configurazione progetto
 
-1. Copiare i due file _System.Data.SQLite.dll_ e _System.Data.SQLite.xml_ nella cartella del progetto.
+1. Copiare i due file _System.Data.SQLite.dll_ e _System.Data.SQLite.xml_ nella cartella del progetto (o della soluzione).
 
 2. Aggiungere il riferimento al file _System.Data.SQLite.dll_ dalla finestra "Esplora soluzioni"
 
@@ -20,6 +24,12 @@
 using System.Data.SQLite;
 using System.Configuration;
 ```
+
+5. Impostare correttamente la piattaforma e il target per il progetto, a seconda delle proprie necessità:
+
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/csharp/sqlite/Platform.png]]
+
+[[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/csharp/sqlite/Target.png]]
 
 ## Uso di un database
 
@@ -91,6 +101,8 @@ while (reader.Read())
     Console.WriteLine("Name: {0}, City: {1}", reader["name"], reader["city"]);
 ```
 
+## Query di altro tipo
+
 Altri tipi di query (ad esempio per l'inserimento di dati nel database) possono essere eseguite con il metodo _ExecuteNonQuery()_:
 
 ```c#
@@ -107,4 +119,32 @@ try {
 catch (Exception ex) {
     Console.WriteLine("Inserimento non riuscito");
 }    
+```
+
+## Uso del costruttore _SQLiteCommand_ senza parametri
+
+Quando il codice SQL deve essere impostato in base ad una condizione, può essere comodo creare un'istanza di _SQLiteCommand_ usando il costruttore senza parametri:
+
+```c#
+string sql;
+SQLiteCommand command;
+
+command = new SQLiteCommand();
+command.Connection = dbC;
+
+command.Parameters.AddWithValue(...);
+command.Parameters.AddWithValue(...);
+
+if (IsNew)
+{
+    sql = "INSERT INTO ...";
+}
+else
+{
+    sql = "UPDATE ... WHERE rowid=@pk";
+    command.Parameters.AddWithValue("@pk", Pk);
+}
+
+command.CommandText = sql;
+command.ExecuteNonQuery();
 ```
