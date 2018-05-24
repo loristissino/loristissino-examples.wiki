@@ -25,7 +25,7 @@ using System.Data.SQLite;
 using System.Configuration;
 ```
 
-5. Impostare correttamente la piattaforma e il target per il progetto, a seconda delle proprie necessità:
+5. Impostare correttamente la piattaforma e il target per il progetto (_Progetto_/_Proprietà di SQLite_), a seconda delle proprie necessità:
 
 [[https://raw.githubusercontent.com/wiki/loristissino/loristissino-examples/csharp/sqlite/Platform.png]]
 
