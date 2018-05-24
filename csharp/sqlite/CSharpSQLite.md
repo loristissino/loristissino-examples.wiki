@@ -33,7 +33,7 @@ using System.Configuration;
 
 ## Uso di un database
 
-Per usare un database è necessario creare un'istanza di `SQLiteConnection`, il cui costruttore prevede che si debba specificare una stringa di connessione indicante, tra l'altro, il percorso del file del database. Al fine di rendere facilmente portabile l'applicazione, è conveniente memorizzare questa informazione nel file di configurazione dell'applicazione, _App.config_.
+Per usare un database è necessario creare un'istanza di `SQLiteConnection`, il cui costruttore prevede che si debba specificare una stringa di connessione indicante, tra l'altro, il percorso del file del database. Al fine di rendere facilmente portabile l'applicazione, è conveniente memorizzare questa informazione nel file di configurazione dell'applicazione, _App.config_ (che si trova tra i file elencati nella finestra _Visualizza_ / _Esplora Soluzioni_).
 
 Il file si presenta così:
 
